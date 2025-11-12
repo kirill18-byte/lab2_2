@@ -1,0 +1,64 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+//  Boolean35
+void checkChessColor() {
+    int x1, y1, x2, y2;
+    cout << "\n=== Перевірка кольору клітин шахівниці ===\n";
+    cout << "Введіть координати першого поля (x1 y1): ";
+    cin >> x1 >> y1;
+    cout << "Введіть координати другого поля (x2 y2): ";
+    cin >> x2 >> y2;
+
+    if ((x1 + y1) % 2 == (x2 + y2) % 2)
+        cout << "Поля мають однаковий колір." << endl;
+    else
+        cout << "Поля мають різний колір." << endl;
+}
+
+//  Integer14
+void rotateDigits() {
+    int n;
+    cout << "\n=== Перестановка цифр у тризначному числі ===\n";
+    cout << "Введіть тризначне число: ";
+    cin >> n;
+
+    int last = n % 10;      // остання цифра
+    int rest = n / 10;      // число без останньої цифри
+    int result = last * 100 + rest;  // переносимо останню цифру на початок
+
+    cout << "Отримане число: " << result << endl;
+}
+
+//24  Обчислення виразу
+void calculateExpression() {
+    double x;
+    cout << "\n=== Обчислення математичного виразу ===\n";
+    cout << "Введіть x: ";
+    cin >> x;
+
+    double radians = 24 * M_PI / 180.0; // 24° у радіанах
+
+    double numerator = pow(1.5, x * pow(sin(x * x), 2)) *
+                       cbrt(2 * fabs(sin(3 * x + radians)) * (log(fabs(pow(x, 3))) / log(3)));
+
+    double denominator = tan(2 * x) * sin(pow(x, 3));
+
+    if (fabs(denominator) < 1e-10) {
+        cout << "Помилка: знаменник дорівнює нулю!" << endl;
+        return;
+    }
+
+    double y = numerator / denominator;
+    cout << "Результат y = " << y << endl;
+}
+
+int main() {
+    //  Виклик усіх трьох задач
+    rotateDigits();
+    checkChessColor();
+    calculateExpression();
+
+    return 0;
+}
